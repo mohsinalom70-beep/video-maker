@@ -1,0 +1,22 @@
+:root{--bg:#10131a;--card:#1a1f2b;--line:#2b3244;--tx:#e9ecf3;--mu:#97a0b5;--ac:#4cc9f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Noto Sans Bengali","Hind Siliguri","Kalpurush",sans-serif;padding:12px;max-width:760px;margin-inline:auto}
+h1{font-size:20px;margin:4px 0 12px}
+h2{font-size:16px;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+textarea,input[type=text],input[type=number],input[type=file],select{width:100%;background:#0d1017;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+input[type=range]{width:100%}
+textarea{min-height:90px}
+.row{display:flex;gap:8px;margin:8px 0}.row>*{flex:1}
+button{background:var(--ac);color:#04202b;border:0;border-radius:8px;padding:10px 12px;font:inherit;font-weight:600}
+button.g{background:#2b3244;color:var(--tx)}
+canvas{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}
+.sc{border-top:1px solid var(--line);padding:8px 0}
+.sc textarea{min-height:56px}
+.sc img{width:100%;max-height:160px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0}
+small,.mu{color:var(--mu)}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+#bar{height:6px;background:#0d1017;border-radius:3px;margin:8px 0;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--ac)}
+#err{display:none;background:#5a1a1a;padding:8px;border-radius:8px;margin-bottom:12px}

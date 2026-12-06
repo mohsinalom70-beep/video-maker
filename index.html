@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ভিডিও মেকার</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>ভিডিও মেকার</h1>
+<div id="err"></div>
+
+<section>
+<h2>১. prompt বানান</h2>
+<textarea id="topic" placeholder="বিষয় বা স্ক্রিপ্ট লিখুন"></textarea>
+<div class="row">
+<select id="look"><option value="info">তথ্যমূলক</option><option value="story">গল্প</option><option value="horror">ভুতের কাহিনি</option></select>
+<input id="mins" type="number" min="1" max="15" value="6" aria-label="মিনিট">
+<input id="parts" type="number" min="1" max="12" value="6" aria-label="অংশ">
+</div>
+<small>ধরন · মোট মিনিট · কয় অংশ</small>
+<div class="row"><button id="mk">prompt বানান</button></div>
+<div id="pl"></div>
+</section>
+
+<section>
+<h2>২. Claude-এর উত্তর paste করুন</h2>
+<textarea id="js" placeholder='{"scenes":[{"narration":"...","image":"...","kw":"...","motion":"zoomin","dur":6}]}'></textarea>
+<div class="row"><button id="add">scene যোগ করুন</button><button class="g" id="demo">নমুনা</button><button class="g" id="clr">সব মুছুন</button></div>
+<p class="mu" id="info">০টা scene</p>
+</section>
+
+<section>
+<h2>৩. দেখুন</h2>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="bar"><i></i></div>
+<div class="row"><button id="play">চালান</button><button class="g" id="rst">শুরুতে</button></div>
+</section>
+
+<section>
+<h2>৪. ভয়েস ও মিউজিক</h2>
+<label class="mu">ভয়েস MP3 (ঐচ্ছিক)</label><input id="vf" type="file" accept="audio/*">
+<label class="mu">ভয়েস ভলিউম</label><input id="vv" type="range" min="0" max="100" value="100">
+<label class="chk"><input id="tts" type="checkbox" checked> ভয়েস ফাইল না থাকলে ফোনের ভয়েসে পড়ুন (শুধু দেখার সময়)</label>
+<hr>
+<label class="mu">ব্যাকগ্রাউন্ড মিউজিক MP3</label><input id="mf" type="file" accept="audio/*">
+<label class="chk"><input id="mon" type="checkbox" checked> মিউজিক চালু</label>
+<label class="mu">মিউজিক ভলিউম</label><input id="mv" type="range" min="0" max="100" value="35">
+</section>
+
+<section>
+<h2>৫. subtitle</h2>
+<label class="chk"><input id="son" type="checkbox" checked> subtitle চালু</label>
+<label class="mu">উপর-নিচ</label><input id="sy" type="range" min="0" max="100" value="90">
+<label class="mu">ডান-বাম</label><input id="sx" type="range" min="0" max="100" value="50">
+<label class="mu">লেখার আকার</label><input id="ss" type="range" min="20" max="56" value="34">
+</section>
+
+<section>
+<h2>৬. export</h2>
+<div class="row"><button id="rec">ভিডিও export (রেকর্ড হবে)</button></div>
+<small>export চলার সময় স্ক্রিন চালু রাখুন। ভিডিওর সমান সময় লাগবে।</small>
+</section>
+
+<section>
+<h2>scene তালিকা</h2>
+<div id="list"></div>
+</section>
+
+<script src="render.js"></script>
+<script src="audio.js"></script>
+<script src="prompt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
