@@ -64,6 +64,17 @@ $('vv').oninput=e=>{au.v=e.target.value/100;applyVol()};$('mv').oninput=e=>{au.m
 $('mon').onchange=e=>{au.mOn=e.target.checked;applyVol()};$('tts').onchange=e=>au.tts=e.target.checked;
 $('son').onchange=e=>{sub.on=e.target.checked;safe()};$('sx').oninput=e=>{sub.x=+e.target.value;safe()};
 $('sy').oninput=e=>{sub.y=+e.target.value;safe()};$('ss').oninput=e=>{sub.size=+e.target.value;safe()};
+async function saveNative(blob,name,mime){
+  try{
+    if(!Android.begin(name,mime))throw new Error('ফাইল খোলা যায়নি');
+    const SZ=1<<20;
+    for(let o=0;o<blob.size;o+=SZ){
+      const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(blob.slice(o,o+SZ))});
+      if(!Android.chunk(b64))throw new Error('সেভ করা যায়নি');
+    }
+    Android.finish();
+  }catch(e){showErr(e)}
+}
 $('rec').onclick=()=>{
   if(rec)return;if(!scenes.length){alert('আগে scene যোগ করুন');return}
   if(!window.MediaRecorder){alert('এই ব্রাউজারে export চলবে না');return}
@@ -73,7 +84,12 @@ $('rec').onclick=()=>{
   const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
   chunks=[];rec=new MediaRecorder(new MediaStream(tracks),{mimeType:mt,videoBitsPerSecond:6e6});
   rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  rec.onstop=()=>{const ext=rec.mimeType.includes('mp4')?'mp4':'webm',a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType}));a.download='video-'+Date.now()+'.'+ext;a.click();rec=null;releaseAwake();$('rec').textContent='ভিডিও export করুন';alert('ভিডিও ডাউনলোড হয়েছে। ফোনের Downloads ফোল্ডার বা গ্যালারিতে দেখুন।')};
+  rec.onstop=async()=>{
+    const mime=rec.mimeType||'video/webm',ext=mime.includes('mp4')?'mp4':'webm',blob=new Blob(chunks,{type:mime}),name='video-'+Date.now()+'.'+ext;
+    rec=null;releaseAwake();$('rec').textContent='ভিডিও export করুন';
+    if(window.Android&&Android.begin){await saveNative(blob,name,mime.split(';')[0])}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();alert('ভিডিও ডাউনলোড হয়েছে। ফোনের Downloads ফোল্ডার বা গ্যালারিতে দেখুন।')}
+  };
   t=0;rec.start(1000);$('rec').textContent='export হচ্ছে… 0%';keepAwake();start();
 };
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('scr').value);$('cp').textContent='কপি হয়েছে ✓'}catch(_){$('scr').select();document.execCommand('copy')}};
