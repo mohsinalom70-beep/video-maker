@@ -1,6 +1,7 @@
 // ভয়েস, মিউজিক, ভলিউম ও ফোনের TTS
 const voice=new Audio(),music=new Audio();music.loop=true;
 const au={v:1,m:.35,mOn:true,tts:true};
+let fade=1;
 let actx=null,dest=null,vGain=null,mGain=null;
 function initAudio(){
   if(!actx){
@@ -11,7 +12,7 @@ function initAudio(){
   }
   actx.resume();applyVol();
 }
-function applyVol(){if(vGain){vGain.gain.value=au.v;mGain.gain.value=au.mOn?au.m:0}}
+function applyVol(){if(vGain){vGain.gain.value=au.v;mGain.gain.value=au.mOn?au.m*fade:0}}
 function playAudio(at){
   if(voice.src){voice.currentTime=at;voice.play().catch(()=>{})}
   if(music.src){music.currentTime=music.duration?at%music.duration:0;music.play().catch(()=>{})}

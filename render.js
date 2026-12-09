@@ -12,14 +12,14 @@ function chunk(s){
   if(s._k===s.narr)return s._c;
   const w=s.narr.split(/\s+/).filter(Boolean),o=[];let l='';
   for(const x of w){if(l&&(l+' '+x).length>62){o.push(l);l=x}else l=l?l+' '+x:x}
-  if(l)o.push(l);s._k=s.narr;s._c=o;return o;
+  if(l)o.push(l);const L=o.map(x=>x.length),S=L.reduce((a,b)=>a+b,0)||1;let c=0;s._cw=L.map(x=>(c+=x)/S);s._k=s.narr;s._c=o;return o;
 }
 function cover(img,z,px,py){const r=Math.max(W/img.width,H/img.height)*z,w=img.width*r,h=img.height*r;X.drawImage(img,(W-w)/2+px*(w-W)/2,(H-h)/2+py*(h-H)/2,w,h)}
 function sceneAt(){let a=0;for(let i=0;i<scenes.length;i++){if(t<a+scenes[i].dur)return[i,t-a];a+=scenes[i].dur}const i=scenes.length-1;return[i,scenes[i].dur]}
 function drawSub(s,lt){
   if(!sub.on||!s.narr.trim())return;
   const ch=chunk(s);if(!ch.length)return;
-  const i=Math.max(0,Math.min(ch.length-1,Math.floor(lt/s.dur*ch.length)));
+  const r=lt/s.dur;let i=s._cw.findIndex(v=>r<=v);if(i<0)i=ch.length-1;
   X.font=`600 ${sub.size}px ${FONT}`;X.textAlign='center';X.textBaseline='middle';
   const lh=sub.size*1.35,lines=wrap(ch[i],W-200),bh=lines.length*lh+18,mw=Math.max(...lines.map(l=>X.measureText(l).width))+44;
   const cx=Math.min(W-mw/2-10,Math.max(mw/2+10,sub.x/100*W)),cy=Math.min(H-bh/2-10,Math.max(bh/2+10,sub.y/100*H));

@@ -31,6 +31,13 @@
 </section>
 
 <section>
+<h2>স্ক্রিপ্ট (ভয়েস বানানোর জন্য)</h2>
+<textarea id="scr" readonly placeholder="scene যোগ করলে পুরো স্ক্রিপ্ট এখানে আসবে"></textarea>
+<div class="row"><button id="cp">স্ক্রিপ্ট কপি করুন</button></div>
+<small>এটা কপি করে ভয়েস সার্ভিসে paste করুন, তারপর বানানো MP3 নিচের "ভয়েস MP3" ঘরে দিন।</small>
+</section>
+
+<section>
 <h2>৩. দেখুন</h2>
 <canvas id="c" width="1280" height="720"></canvas>
 <div id="bar"><i></i></div>
@@ -40,12 +47,15 @@
 <section>
 <h2>৪. ভয়েস ও মিউজিক</h2>
 <label class="mu">ভয়েস MP3 (ঐচ্ছিক)</label><input id="vf" type="file" accept="audio/*">
+<div class="row"><button class="g" id="fit">এখনই ভয়েসের সাথে মিলিয়ে নিন</button></div>
+<label class="chk"><input id="af" type="checkbox" checked> ভয়েসের সাথে scene ও subtitle অটো মিলান</label>
 <label class="mu">ভয়েস ভলিউম</label><input id="vv" type="range" min="0" max="100" value="100">
 <label class="chk"><input id="tts" type="checkbox" checked> ভয়েস ফাইল না থাকলে ফোনের ভয়েসে পড়ুন (শুধু দেখার সময়)</label>
 <hr>
 <label class="mu">ব্যাকগ্রাউন্ড মিউজিক MP3</label><input id="mf" type="file" accept="audio/*">
 <label class="chk"><input id="mon" type="checkbox" checked> মিউজিক চালু</label>
 <label class="mu">মিউজিক ভলিউম</label><input id="mv" type="range" min="0" max="100" value="35">
+<small>মিউজিক ভিডিওর দৈর্ঘ্য অনুযায়ী নিজে চলবে (ছোট হলে ঘুরে চলবে) এবং শেষে ধীরে মিলিয়ে যাবে।</small>
 </section>
 
 <section>
@@ -58,8 +68,8 @@
 
 <section>
 <h2>৬. export</h2>
-<div class="row"><button id="rec">ভিডিও export (রেকর্ড হবে)</button></div>
-<small>export চলার সময় স্ক্রিন চালু রাখুন। ভিডিওর সমান সময় লাগবে।</small>
+<div class="row"><button id="rec">ভিডিও export করুন</button></div>
+<small>শেষ হলে ভিডিও নিজে ডাউনলোড হবে (ফোনের Downloads ফোল্ডারে, গ্যালারিতেও দেখা যায়)। export চলার সময় স্ক্রিন চালু রাখুন, ভিডিওর সমান সময় লাগবে।</small>
 </section>
 
 <section>
