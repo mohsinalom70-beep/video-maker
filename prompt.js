@@ -1,6 +1,6 @@
 // Claude-এর জন্য স্ক্রিপ্ট-ভিত্তিক prompt
 const LOOKN={info:'তথ্যমূলক ভিডিও',story:'গল্পের ভিডিও',horror:'ভুতের কাহিনির ভিডিও'};
-function buildPrompts(topic,look,m,n){
+function buildPrompts(topic,look,m,n,langs=[]){
   const per=Math.round(m*60/n),cnt=Math.max(3,Math.round(per/6)),out=[];
   for(let i=1;i<=n;i++)out.push(`তুমি একজন ভিডিও পরিচালক। নিচের স্ক্রিপ্ট অনুযায়ী ছবির ভিডিওর scene বানাও।
 স্ক্রিপ্ট/বিষয়: ${topic}
@@ -11,9 +11,9 @@ function buildPrompts(topic,look,m,n){
 - ছবিতে নির্দিষ্ট কারও মুখ, ব্র্যান্ড বা লোগো যেন না লাগে।
 - কার্টুন বা অ্যানিমেশন লাগবে না, শুধু ছবি।
 - "narration": narrator যা বলবে (১-২ বাক্য), এটাই subtitle হবে। "dur": narration-এর শব্দসংখ্যা ÷ ২.৫ সেকেন্ড (৪-১০)। "motion": zoomin, zoomout, panleft, panright-এর একটা।
-- এই অংশে প্রায় ${cnt}টা scene দাও, মোট প্রায় ${per} সেকেন্ড।
+- এই অংশে প্রায় ${cnt}টা scene দাও, মোট প্রায় ${per} সেকেন্ড।${langs.length?'\n- প্রতিটা scene-এ "tr" নামে একটা অবজেক্ট দাও, যেখানে narration-এর অনুবাদ থাকবে এই ভাষাগুলোতে (কী হবে ভাষার কোড): '+langs.map(l=>l+' = '+LANGS[l][1]).join(', ')+'।':''}
 শুধু JSON দাও, আর কিছু না:
-{"scenes":[{"narration":"...","image":"...","kw":"english keywords","motion":"zoomin","dur":6}]}
+{"scenes":[{"narration":"...","image":"...","kw":"english keywords","motion":"zoomin","dur":6${langs.length?',"tr":{"'+langs[0]+'":"..."}':''}}]}
 সব লেখা বাংলায় (kw ছাড়া)।`);
   return out;
 }

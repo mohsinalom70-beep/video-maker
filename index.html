@@ -19,6 +19,8 @@
 <input id="parts" type="number" min="1" max="12" value="6" aria-label="অংশ">
 </div>
 <small>ধরন · মোট মিনিট · কয় অংশ</small>
+<label class="mu">subtitle-এর অতিরিক্ত ভাষা (Claude অনুবাদ করে দেবে)</label>
+<div class="langs" id="plangs"></div>
 <div class="row"><button id="mk">prompt বানান</button></div>
 <div id="pl"></div>
 </section>
@@ -31,24 +33,35 @@
 </section>
 
 <section>
-<h2>স্ক্রিপ্ট (ভয়েস বানানোর জন্য)</h2>
-<textarea id="scr" readonly placeholder="scene যোগ করলে পুরো স্ক্রিপ্ট এখানে আসবে"></textarea>
-<div class="row"><button id="cp">স্ক্রিপ্ট কপি করুন</button></div>
-<small>এটা কপি করে ভয়েস সার্ভিসে paste করুন, তারপর বানানো MP3 নিচের "ভয়েস MP3" ঘরে দিন।</small>
-</section>
-
-<section>
-<h2>৩. দেখুন</h2>
+<h2>৩. দেখুন ও ভিডিও বানান</h2>
 <canvas id="c" width="1280" height="720"></canvas>
 <div id="bar"><i></i></div>
 <div class="row"><button id="play">চালান</button><button class="g" id="rst">শুরুতে</button></div>
+<label class="mu">voice বা MP3 (ঐচ্ছিক)</label>
+<input id="vf" type="file" accept="audio/*">
+<p class="mu" id="vst">ভয়েস আপলোড হয়নি</p>
+<div class="row"><button id="auto">অটো মেলান</button><button class="g" id="tap">ট্যাপ করে মেলান</button></div>
+<p class="mu" id="tapinfo"></p>
+<small>অটো: লেখার দৈর্ঘ্য ধরে সব scene-এর সময় ভয়েসের সমান করে দেয় (ভয়েস দিলে নিজেই হয়)। ট্যাপ: ভয়েস শুনতে শুনতে প্রতিটা লাইন শুরুর সময় বোতাম চাপলে একদম নিখুঁত মেলে।</small>
+<label class="mu">ভিডিও ফরম্যাট</label>
+<select id="fmt"><option value="mp4">MP4 (সব জায়গায় চলে, সুপারিশ)</option><option value="webm">WebM</option></select>
+<div class="row"><button id="rec">ভিডিও তৈরি করে সেভ করুন</button></div>
+<small>তৈরির সময় অ্যাপ খোলা রাখুন, ভিডিওর সমান সময় লাগে। শেষে ভিডিও গ্যালারিতে সেভ হবে (অ্যাপে), ব্রাউজারে Downloads-এ নামবে।</small>
+</section>
+
+<section>
+<h2>📂 স্ক্রিপ্ট ফোল্ডার</h2>
+<p class="mu">ভিডিওর সব লেখা থেকে voice-এর script নিজে নিজে তৈরি হয়। কপি করে ভয়েস সার্ভিসে (যেমন Cartesia) paste করে voice বানান, তারপর MP3 উপরে আপলোড করুন।</p>
+<select id="smode"><option value="para">প্রতি scene আলাদা অনুচ্ছেদে</option><option value="line">প্রতি scene নতুন লাইনে</option><option value="one">সব লেখা একসাথে</option></select>
+<textarea id="scr" readonly placeholder="scene যোগ করলে script এখানে আসবে"></textarea>
+<small id="scnt">0 অক্ষর</small>
+<div class="row"><button id="cp">script কপি করুন</button><button class="g" id="txt">.txt ডাউনলোড</button><button class="g" id="regen">আবার তৈরি করুন</button></div>
+<div class="row"><button id="cart">Cartesia AI-তে গিয়ে ভয়েস তৈরি করুন ↗</button></div>
+<small>চাপলে script নিজে কপি হয়ে Cartesia-র সাইট খুলবে, সেখানে paste করে voice বানান।</small>
 </section>
 
 <section>
 <h2>৪. ভয়েস ও মিউজিক</h2>
-<label class="mu">ভয়েস MP3 (ঐচ্ছিক)</label><input id="vf" type="file" accept="audio/*">
-<div class="row"><button class="g" id="fit">এখনই ভয়েসের সাথে মিলিয়ে নিন</button></div>
-<label class="chk"><input id="af" type="checkbox" checked> ভয়েসের সাথে scene ও subtitle অটো মিলান</label>
 <label class="mu">ভয়েস ভলিউম</label><input id="vv" type="range" min="0" max="100" value="100">
 <label class="chk"><input id="tts" type="checkbox" checked> ভয়েস ফাইল না থাকলে ফোনের ভয়েসে পড়ুন (শুধু দেখার সময়)</label>
 <hr>
@@ -61,15 +74,13 @@
 <section>
 <h2>৫. subtitle</h2>
 <label class="chk"><input id="son" type="checkbox" checked> subtitle চালু</label>
+<label class="mu">subtitle-এর ভাষা</label><select id="slang"></select>
+<p class="mu" id="lmsg"></p>
+<div class="row"><button class="g" id="trp">এই ভাষার অনুবাদের prompt বানান</button></div>
+<small>ভাষা বদলালে subtitle নিজে সেই ভাষায় আসবে। অনুবাদ না থাকলে বোতাম চেপে prompt কপি করে Claude-এ দিন, উত্তরটা ২ নম্বর ঘরে paste করে "scene যোগ করুন" চাপুন।</small>
 <label class="mu">উপর-নিচ</label><input id="sy" type="range" min="0" max="100" value="90">
 <label class="mu">ডান-বাম</label><input id="sx" type="range" min="0" max="100" value="50">
 <label class="mu">লেখার আকার</label><input id="ss" type="range" min="20" max="56" value="34">
-</section>
-
-<section>
-<h2>৬. export</h2>
-<div class="row"><button id="rec">ভিডিও export করুন</button></div>
-<small>শেষ হলে ভিডিও নিজে ডাউনলোড হবে (ফোনের Downloads ফোল্ডারে, গ্যালারিতেও দেখা যায়)। export চলার সময় স্ক্রিন চালু রাখুন, ভিডিওর সমান সময় লাগবে।</small>
 </section>
 
 <section>
